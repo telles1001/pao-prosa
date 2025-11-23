@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Padaria Pão & Prosa - Pães Artesanais e Tradição</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #d4a574;
+            --secondary-color: #8b4513;
+            --dark-color: #2c1810;
+            --light-color: #f9f5f0;
+            --text-color: #333;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--secondary-color), var(--dark-color));
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo::before {
+            content: "🥖";
+            font-size: 2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(44, 24, 16, 0.6), rgba(44, 24, 16, 0.6)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%238b4513" width="1200" height="600"/><circle fill="%23d4a574" opacity="0.1" cx="200" cy="150" r="100"/><circle fill="%23d4a574" opacity="0.1" cx="800" cy="400" r="150"/><circle fill="%23d4a574" opacity="0.1" cx="1000" cy="200" r="80"/></svg>');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 8rem 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 500px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .cta-button {
+            background: var(--primary-color);
+            color: white;
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .cta-button:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+        }
+
+        /* Container padrão */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--secondary-color);
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        /* Produtos */
+        #produtos {
+            background: var(--light-color);
+        }
+
+        .produtos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .produto-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .produto-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .produto-img {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+        }
+
+        .produto-info {
+            padding: 1.5rem;
+        }
+
+        .produto-info h3 {
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .produto-info p {
+            color: #666;
+            line-height: 1.5;
+        }
+
+        /* Sobre */
+        .sobre-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .sobre-img {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .sobre-text h3 {
+            color: var(--secondary-color);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .sobre-text p {
+            margin-bottom: 1rem;
+            color: #555;
+            font-size: 1.1rem;
+        }
+
+        /* Formulário */
+        #contato {
+            background: var(--light-color);
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .error-message {
+            color: #d32f2f;
+            font-size: 0.9rem;
+            margin-top: 0.3rem;
+            display: none;
+        }
+
+        .form-group.error input,
+        .form-group.error textarea {
+            border-color: #d32f2f;
+        }
+
+        .form-group.error .error-message {
+            display: block;
+        }
+
+        .submit-btn {
+            background: var(--secondary-color);
+            color: white;
+            padding: 1rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            background: var(--dark-color);
+            transform: translateY(-2px);
+        }
+
+        .success-message {
+            background: #4caf50;
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 3rem 2rem 1rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #ddd;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-color);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            width: 40px;
+            height: 40px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: background 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--secondary-color);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #555;
+            color: #999;
+        }
+
+        /* Botão voltar ao topo */
+        #backToTop {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            z-index: 999;
+        }
+
+        #backToTop:hover {
+            background: var(--secondary-color);
+            transform: translateY(-5px);
+        }
+
+        #backToTop.show {
+            display: flex;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .sobre-content {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">Pão & Prosa</div>
+            <ul>
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#produtos">Produtos</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <h1>Pães Quentinhos e Frescos Todos os Dias!</h1>
+        <p>Tradição e sabor em cada fornada</p>
+        <a href="#contato" class="cta-button">Faça Seu Pedido</a>
+    </section>
+
+    <!-- Produtos -->
+    <section id="produtos">
+        <div class="container">
+            <h2 class="section-title">Nossos Produtos</h2>
+            <div class="produtos-grid">
+                <div class="produto-card">
+                    <div class="produto-img">🥖</div>
+                    <div class="produto-info">
+                        <h3>Pão Francês</h3>
+                        <p>Crocante por fora, macio por dentro. Assado fresquinho várias vezes ao dia para garantir a melhor qualidade.</p>
+                    </div>
+                </div>
+                <div class="produto-card">
+                    <div class="produto-img">🍰</div>
+                    <div class="produto-info">
+                        <h3>Bolos Caseiros</h3>
+                        <p>Bolos artesanais feitos com receitas tradicionais. Perfeitos para qualquer ocasião especial ou café da tarde.</p>
+                    </div>
+                </div>
+                <div class="produto-card">
+                    <div class="produto-img">☕</div>
+                    <div class="produto-info">
+                        <h3>Cafés & Lanches</h3>
+                        <p>Café coado na hora e uma variedade de salgados e lanches deliciosos para acompanhar.</p>
+                    </div>
+                </div>
+                <div class="produto-card">
+                    <div class="produto-img">🥐</div>
+                    <div class="produto-info">
+                        <h3>Pães Especiais</h3>
+                        <p>Croissants, pães integrais, multigrãos e outras especialidades da casa feitas com ingredientes selecionados.</p>
+                    </div>
+                </div>
+                <div class="produto-card">
+                    <div class="produto-img">🧁</div>
+                    <div class="produto-info">
+                        <h3>Doces & Sobremesas</h3>
+                        <p>Uma seleção irresistível de doces, tortas e sobremesas preparadas diariamente com muito carinho.</p>
+                    </div>
+                </div>
+                <div class="produto-card">
+                    <div class="produto-img">🥪</div>
+                    <div class="produto-info">
+                        <h3>Encomendas Especiais</h3>
+                        <p>Aceitamos encomendas personalizadas para festas, eventos e ocasiões especiais. Entre em contato!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre -->
+    <section id="sobre">
+        <div class="container">
+            <h2 class="section-title">Nossa História</h2>
+            <div class="sobre-content">
+                <div class="sobre-img">👨‍🍳</div>
+                <div class="sobre-text">
+                    <h3>Bem-vindo à Padaria Pão & Prosa</h3>
+                    <p>Há mais de 25 anos, Seu Joaquim acorda antes do sol nascer para preparar os melhores pães do bairro. O que começou como um sonho simples se transformou em um ponto de encontro da comunidade, onde o cheiro de pão fresco se mistura com conversas calorosas e sorrisos genuínos.</p>
+                    <p>Nossa padaria nasceu da paixão pela panificação tradicional e do desejo de servir produtos de qualidade com um toque caseiro. Cada receita é cuidadosamente preparada seguindo métodos artesanais, com ingredientes selecionados e muito amor.</p>
+                    <p>Mais do que uma padaria, somos um lugar onde histórias são compartilhadas, amizades são feitas e memórias são criadas. Venha nos visitar e fazer parte da nossa família!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato">
+        <div class="container">
+            <h2 class="section-title">Entre em Contato</h2>
+            <div class="form-container">
+                <div id="successMessage" class="success-message">
+                    Mensagem enviada com sucesso! Entraremos em contato em breve.
+                </div>
+                <form id="contactForm" novalidate>
+                    <div class="form-group">
+                        <label for="nome">Nome Completo *</label>
+                        <input 
+                            type="text" 
+                            id="nome" 
+                            name="nome" 
+                            required 
+                            minlength="3"
+                            maxlength="100"
+                            pattern="[A-Za-zÀ-ÿ\s]{3,}"
+                            placeholder="Ex: João Silva"
+                            aria-describedby="nome-error">
+                        <span id="nome-error" class="error-message">Por favor, insira seu nome completo (mínimo 3 letras)</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">E-mail *</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            required
+                            maxlength="100"
+                            pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
+                            placeholder="Ex: seuemail@exemplo.com"
+                            aria-describedby="email-error">
+                        <span id="email-error" class="error-message">Por favor, insira um e-mail válido</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="telefone">Telefone</label>
+                        <input 
+                            type="tel" 
+                            id="telefone" 
+                            name="telefone" 
+                            placeholder="(75) 99999-9999"
+                            pattern="\(\d{2}\)\s\d{4,5}-\d{4}"
+                            aria-describedby="telefone-error">
+                        <span id="telefone-error" class="error-message">Por favor, insira um telefone válido</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="mensagem">Mensagem *</label>
+                        <textarea 
+                            id="mensagem" 
+                            name="mensagem" 
+                            required
+                            minlength="10"
+                            maxlength="500"
+                            placeholder="Conte-nos como podemos ajudar..."
+                            aria-describedby="mensagem-error"></textarea>
+                        <span id="mensagem-error" class="error-message">Por favor, escreva sua mensagem (mínimo 10 caracteres)</span>
+                    </div>
+                    <button type="submit" class="submit-btn">Enviar Mensagem</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Padaria Pão & Prosa</h3>
+                <p>Tradição e qualidade desde 1998</p>
+                <p>Servindo com amor e dedicação</p>
+            </div>
+            <div class="footer-section">
+                <h3>Horário de Funcionamento</h3>
+                <p>Segunda a Sábado: 6h às 20h</p>
+                <p>Domingo: 6h às 13h</p>
+                <p>Feriados: 6h às 12h</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contato</h3>
+                <p>📍 Rua das Flores, 123 - Centro</p>
+                <p>📞 (75) 3221-4567</p>
+                <p>✉️ contato@paoeprosa.com.br</p>
+                <div class="social-links">
+                    <a href="#" title="Facebook">f</a>
+                    <a href="#" title="Instagram">📷</a>
+                    <a href="#" title="WhatsApp">💬</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Padaria Pão & Prosa. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Botão Voltar ao Topo -->
+    <button id="backToTop" title="Voltar ao topo">↑</button>
+
+    <script>
+        // ===== VALIDAÇÃO DO FORMULÁRIO COM HTML5 E JAVASCRIPT =====
+        const form = document.getElementById('contactForm');
+        const successMessage = document.getElementById('successMessage');
+        const campos = {
+            nome: document.getElementById('nome'),
+            email: document.getElementById('email'),
+            telefone: document.getElementById('telefone'),
+            mensagem: document.getElementById('mensagem')
+        };
+
+        // Funções de validação customizadas
+        const validacoes = {
+            nome: (valor) => {
+                const valorLimpo = valor.trim();
+                if (valorLimpo.length === 0) {
+                    return 'O nome é obrigatório';
+                }
+                if (valorLimpo.length < 3) {
+                    return 'O nome deve ter pelo menos 3 caracteres';
+                }
+                if (!/^[A-Za-zÀ-ÿ\s]+$/.test(valorLimpo)) {
+                    return 'O nome deve conter apenas letras';
+                }
+                if (valorLimpo.split(' ').length < 2) {
+                    return 'Por favor, insira nome e sobrenome';
+                }
+                return '';
+            },
+
+            email: (valor) => {
+                const valorLimpo = valor.trim();
+                if (valorLimpo.length === 0) {
+                    return 'O e-mail é obrigatório';
+                }
+                const emailRegex = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i;
+                if (!emailRegex.test(valorLimpo)) {
+                    return 'Por favor, insira um e-mail válido (ex: email@exemplo.com)';
+                }
+                return '';
+            },
+
+            telefone: (valor) => {
+                const valorLimpo = valor.trim();
+                // Telefone é opcional
+                if (valorLimpo.length === 0) {
+                    return '';
+                }
+                const apenasNumeros = valorLimpo.replace(/\D/g, '');
+                if (apenasNumeros.length < 10 || apenasNumeros.length > 11) {
+                    return 'Telefone deve ter 10 ou 11 dígitos';
+                }
+                const telefoneRegex = /^\(\d{2}\)\s\d{4,5}-\d{4}$/;
+                if (!telefoneRegex.test(valorLimpo)) {
+                    return 'Use o formato (75) 99999-9999';
+                }
+                return '';
+            },
+
+            mensagem: (valor) => {
+                const valorLimpo = valor.trim();
+                if (valorLimpo.length === 0) {
+                    return 'A mensagem é obrigatória';
+                }
+                if (valorLimpo.length < 10) {
+                    return 'A mensagem deve ter pelo menos 10 caracteres';
+                }
+                if (valorLimpo.length > 500) {
+                    return 'A mensagem deve ter no máximo 500 caracteres';
+                }
+                return '';
+            }
+        };
+
+        // Função para mostrar erro
+        function mostrarErro(campo, mensagem) {
+            const formGroup = campo.parentElement;
+            const errorSpan = formGroup.querySelector('.error-message');
+            
+            formGroup.classList.add('error');
+            if (mensagem && errorSpan) {
+                errorSpan.textContent = mensagem;
+            }
+            
+            // Define mensagem customizada de validação HTML5
+            campo.setCustomValidity(mensagem);
+        }
+
+        // Função para limpar erro
+        function limparErro(campo) {
+            const formGroup = campo.parentElement;
+            formGroup.classList.remove('error');
+            campo.setCustomValidity('');
+        }
+
+        // Validação em tempo real (quando o usuário sai do campo)
+        Object.keys(campos).forEach(nomeCampo => {
+            const campo = campos[nomeCampo];
+            
+            // Validação ao sair do campo (blur)
+            campo.addEventListener('blur', function() {
+                const erro = validacoes[nomeCampo](this.value);
+                if (erro) {
+                    mostrarErro(campo, erro);
+                } else {
+                    limparErro(campo);
+                }
+            });
+
+            // Limpa erro ao começar a digitar
+            campo.addEventListener('input', function() {
+                if (campo.parentElement.classList.contains('error')) {
+                    const erro = validacoes[nomeCampo](this.value);
+                    if (!erro) {
+                        limparErro(campo);
+                    }
+                }
+            });
+        });
+
+        // Validação no envio do formulário
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Remove todas as mensagens de erro
+            document.querySelectorAll('.form-group').forEach(group => {
+                group.classList.remove('error');
+            });
+
+            let formularioValido = true;
+            let primeiroErro = null;
+
+            // Valida todos os campos
+            Object.keys(campos).forEach(nomeCampo => {
+                const campo = campos[nomeCampo];
+                const erro = validacoes[nomeCampo](campo.value);
+                
+                if (erro) {
+                    mostrarErro(campo, erro);
+                    formularioValido = false;
+                    
+                    // Guarda o primeiro campo com erro para focar nele
+                    if (!primeiroErro) {
+                        primeiroErro = campo;
+                    }
+                } else {
+                    limparErro(campo);
+                }
+            });
+
+            // Se houver erros, foca no primeiro campo com erro
+            if (!formularioValido) {
+                primeiroErro.focus();
+                primeiroErro.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
+            // Se tudo estiver válido, mostra mensagem de sucesso
+            successMessage.style.display = 'block';
+            
+            // Limpa o formulário
+            form.reset();
+            
+            // Remove estados de erro
+            document.querySelectorAll('.form-group').forEach(group => {
+                group.classList.remove('error');
+            });
+            
+            // Esconde a mensagem após 5 segundos
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+            }, 5000);
+
+            // Scroll suave para a mensagem de sucesso
+            successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            
+            // Log dos dados (em produção, aqui seria o envio para servidor)
+            console.log('Formulário enviado com sucesso!', {
+                nome: campos.nome.value,
+                email: campos.email.value,
+                telefone: campos.telefone.value,
+                mensagem: campos.mensagem.value
+            });
+        });
+
+        // Máscara para telefone
+        const telefoneInput = document.getElementById('telefone');
+        telefoneInput.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 11) value = value.slice(0, 11);
+            
+            if (value.length > 10) {
+                value = value.replace(/^(\d{2})(\d{5})(\d{4}).*/, '($1) $2-$3');
+            } else if (value.length > 6) {
+                value = value.replace(/^(\d{2})(\d{4})(\d{0,4}).*/, '($1) $2-$3');
+            } else if (value.length > 2) {
+                value = value.replace(/^(\d{2})(\d{0,5})/, '($1) $2');
+            } else if (value.length > 0) {
+                value = value.replace(/^(\d*)/, '($1');
+            }
+            
+            e.target.value = value;
+        });
+
+        // Botão voltar ao topo
+        const backToTopBtn = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Animação suave ao clicar nos links do menu
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
